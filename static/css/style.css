@@ -1,0 +1,197 @@
+/* Importación de fuente Didot-Like elegante mediante Serif clásico avanzado */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@300;400;600&display=swap');
+
+body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Encabezado sofisticado */
+header {
+    text-align: center;
+    padding: 60px 20px 20px 20px;
+    background: linear-gradient(to bottom, #141414 0%, #000000 100%);
+}
+
+h1 {
+    font-family: 'Bodoni Moda', 'Didot', 'Playfair Display', serif;
+    font-size: 75px;
+    font-weight: 900;
+    color: #E50914; /* Rojo Netflix */
+    margin: 0;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #808080;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+/* Buscador minimalista */
+.search-container {
+    margin-top: 30px;
+}
+
+#global-search {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px 25px;
+    background-color: #141414;
+    border: 1px solid #222222;
+    border-radius: 30px;
+    color: #FFFFFF;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#global-search:focus {
+    border-color: #E50914;
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+}
+
+/* Secciones de Géneros */
+.genre-section {
+    padding: 30px 4% 0 4%;
+}
+
+.genre-title {
+    font-family: 'Bodoni Moda', 'Didot', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    border-left: 4px solid #E50914;
+    padding-left: 12px;
+}
+
+/* Contenedor de Grid de Streaming denso */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    padding-bottom: 20px;
+}
+
+/* Tarjetas Estilo Letterboxd / Netflix */
+.card {
+    position: relative;
+    background-color: #141414;
+    border-radius: 6px;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Capa interactiva oculta (Aparece en Hover) */
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 70%, rgba(0,0,0,0.4) 100%);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover .card-overlay {
+    opacity: 1;
+}
+
+.movie-title {
+    font-family: 'Bodoni Moda', 'Didot', serif;
+    font-size: 20px;
+    margin: 0 0 10px 0;
+    color: #FFFFFF;
+}
+
+/* Sistema de Estrellas Letterboxd */
+.star-rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.star-rating input { display: none; }
+
+.star-rating label {
+    font-size: 24px;
+    color: #444444;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #FFB400; /* Estrellas doradas icónicas */
+}
+
+/* Cuadro de texto y botones */
+textarea {
+    width: 100%;
+    height: 70px;
+    background-color: #222222;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    color: #FFFFFF;
+    padding: 8px;
+    font-size: 13px;
+    resize: none;
+    outline: none;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+textarea:focus {
+    border-color: #E50914;
+}
+
+.btn-save {
+    width: 100%;
+    background-color: #E50914;
+    color: white;
+    border: none;
+    padding: 8px 0;
+    margin-top: 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-save:hover {
+    background-color: #B80710;
+}

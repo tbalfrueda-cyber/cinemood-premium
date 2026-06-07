@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemood Premium</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Cinemood</h1>
+        <p class="subtitle">Tu diario de cine personal. Al estilo Letterboxd, con la elegancia de Netflix.</p>
+        <div class="search-container">
+            <input type="text" id="global-search" placeholder="Buscar títulos en tu catálogo...">
+        </div>
+    </header>
+
+    <main>
+        {% for genero, peliculas in generos.items() %}
+        <section class="genre-section">
+            <h2 class="genre-title">{{ genero }}</h2>
+            <div class="grid">
+                {% for pelicula in peliculas %}
+                {% set datos_resena = resenas.get(pelicula.titulo, {'rating': 0, 'comentario': ''}) %}
+                <div class="card" data-title="{{ pelicula.titulo | lower }}">
+                    <img src="{{ pelicula.poster }}" alt="{{ pelicula.titulo }}" class="poster">
+                    
+                    <div class="card-overlay">
+                        <h3 class="movie-title">{{ pelicula.titulo }}</h3>
+                        
+                        <form action="/guardar_resena" method="POST" class="review-form">
+                            <input type="hidden" name="titulo" value="{{ pelicula.titulo }}">
+                            
+                            <div class="star-rating">
+                                {% for i in range(5, 0, -1) %}
+                                <input type="radio" id="star-{{ i }}-{{ pelicula.titulo }}" name="rating" value="{{ i }}" {% if datos_resena.rating == i %}checked{% endif %}>
+                                <label for="star-{{ i }}-{{ pelicula.titulo }}">★</label>
+                                {% endfor %}
+                            </div>
+
+                            <textarea name="comentario" placeholder="Añade tu reseña al estilo Letterboxd...">{{ datos_resena.comentario }}</textarea>
+                            <button type="submit" class="btn-save">Guardar Reseña</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </main>
+
+    <script>
+        // Buscador interactivo en tiempo real
+        const searchInput = document.getElementById('global-search');
+        const cards = document.querySelectorAll('.card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            cards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                if (title.includes(term)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
